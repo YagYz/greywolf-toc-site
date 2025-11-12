@@ -1,0 +1,92 @@
+/*
+ * ARMAPANEL - ASKERİ TEMA ÜZERİNE YAZMA (OVERRIDE) DOSYASI
+ * Bu dosya, Bootstrap 5'in varsayılan değişkenlerini askeri temamızla ezer.
+ */
+
+/* * 1. Renk Değişkenlerini Ezme
+ * Bootstrap "data-bs-theme='dark'" kullandığımızda bu değişkenlere bakar.
+ * Biz bunları askeri yeşil (Olive Drab) ile değiştiriyoruz.
+ */
+[data-bs-theme="dark"] {
+    /* Ana Vurgu Rengi (Butonlar, Linkler) */
+    --bs-primary: #6B8E23; /* Askeri Yeşil (Olive Drab) */
+    --bs-primary-rgb: 107, 142, 35;
+    
+    --bs-primary-text-emphasis: #8ab040;
+    --bs-primary-bg-subtle: #2a380e;
+    --bs-primary-border-subtle: #4b641a;
+
+    /* Arkaplan Renkleri */
+    --bs-body-bg: #1a1d1a; /* Çok koyu gri/siyah zemin */
+    --bs-body-bg-rgb: 26, 29, 26;
+    --bs-tertiary-bg: #2a2c2a; /* Konteyner, Kart arkaplanı */
+    --bs-border-color: #444; /* Çizgi/Border rengi */
+    
+    /* Metin Rengi */
+    --bs-body-color: #e0e0e0;
+    
+    /* Link Rengi */
+    --bs-link-color: #8ab040;
+    --bs-link-color-rgb: 138, 176, 64;
+    --bs-link-hover-color: #a1cf4c;
+    --bs-link-hover-color-rgb: 161, 207, 76;
+    
+    /* Tehlike Rengi (Sil Butonları) */
+    --bs-danger: #a94442;
+    --bs-danger-rgb: 169, 68, 66;
+}
+
+/* * 2. Bootstrap Ezmeleri (Overrides)
+ */
+
+/* Butonlara hafif bir gölge verelim */
+.btn {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    --bs-btn-bg: #6B8E23;
+    --bs-btn-border-color: #556B2F;
+    --bs-btn-hover-bg: #556B2F;
+    --bs-btn-hover-border-color: #556B2F;
+    --bs-btn-active-bg: #4a5c28;
+    --bs-btn-active-border-color: #4a5c28;
+}
+
+/* Tabloların arkaplanını daha da koyu yap */
+.table {
+    --bs-table-bg: #222522;
+    --bs-table-striped-bg: #2a2c2a;
+    --bs-table-hover-bg: #3f4240;
+}
+
+/* Kartların (Card) arkaplanı */
+.card {
+    background-color: var(--bs-tertiary-bg);
+}
+
+/* Form elemanları */
+.form-control {
+    background-color: #222522;
+    border-color: #555;
+}
+.form-control:focus {
+    background-color: #222522;
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(107, 142, 35, 0.25);
+}
+
+/* Navbar'ı (Menü) temamıza uydur */
+.navbar-dark {
+    background-color: #1a1a1a !important; /* En koyu arkaplan */
+    border-bottom: 3px solid var(--bs-primary);
+}
+
+/* === EĞİTİM LİSTESİ İNCE AYARI (YENİ EKLENEN) === */
+
+/* Liste elemanlarının üzerine gelince (hover) temamıza uysun */
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+    background-color: #3f4240 !important; /* Tablo hover rengiyle aynı */
+    color: var(--bs-primary);
+}

@@ -1,0 +1,769 @@
+/* === GENEL RESET VE ASKERİ TEMA TEMELİ === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Koyu zemin, hafif yeşil tonlu */
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background-color: #222522; 
+    color: #e0e0e0; /* Kırık beyaz metin */
+    line-height: 1.6;
+}
+
+/* === NAVİGASYON MENÜSÜ (HEADER) === */
+.navbar {
+    width: 100%;
+    background-color: #1a1a1a; /* Koyu antrasit / Siyah */
+    padding: 1rem 2rem;
+    overflow: hidden;
+    /* Ana vurgu rengimiz (askeri yeşil) ile alt çizgi */
+    border-bottom: 3px solid #6B8E23; /* Olive Drab (Askeri Yeşil) */
+}
+
+.navbar a {
+    float: left;
+    color: #e0e0e0;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600; /* Daha tok bir font */
+    transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #6B8E23; /* Hover'da askeri yeşil */
+    color: #ffffff;
+}
+
+/* Çıkış Yap butonu (Tehlike/Uyarı rengi) */
+.navbar a[style*="float:right;"] {
+    float: right;
+    background-color: #a94442; /* Mat, askeri bir kırmızı */
+}
+
+.navbar a[style*="float:right;"]:hover {
+    background-color: #8b3634; /* Koyu kırmızı */
+    color: white;
+}
+
+/* === ANA İÇERİK ALANI (PANEL) === */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #3a3d3b; /* Koyu metalik gri */
+    border-radius: 4px; /* Daha az oval, daha keskin hatlar */
+    border: 1px solid #555;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* === GENEL ELEMENTLER === */
+h1, h3, h4 {
+    color: #ffffff; /* Başlıklar beyaz */
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #555; /* Ayırıcı çizgi */
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #555;
+    margin: 1.5rem 0;
+}
+
+ul li {
+    margin-bottom: 0.5rem;
+}
+
+/* Teçhizat bilgisi alanı (Terminal gibi) */
+pre {
+    background: #222522; /* Arka planla aynı */
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    overflow-x: auto;
+    color: #c7c7c7; /* Daha soluk metin */
+    font-family: 'Courier New', Courier, monospace; /* Daktilo fontu */
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    color: #888; /* Soluk gri */
+    font-size: 0.9rem;
+}
+
+/* === GÖREV KARTLARI STİLLERİ (YENİ EKLENEN) === */
+
+.gorev-kart-container {
+    display: grid;
+    /* Kartların genişliğine göre (min 300px) sığdığı kadar yan yana koyar */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; /* Kartlar arası boşluk */
+}
+
+.gorev-kart {
+    background: #2a2c2a; /* Konteynerden biraz daha açık bir koyu */
+    border: 1px solid #555;
+    border-radius: 4px;
+    overflow: hidden; /* Resmin köşelerini de yuvarlak yapar */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gorev-kart:hover {
+    transform: translateY(-5px); /* Hafifçe havaya kalksın */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.gorev-kart img {
+    width: 100%;
+    height: 180px; /* Resimler için sabit bir yükseklik */
+    object-fit: cover; /* Resmi kırmadan/bozmadan alana sığdırır */
+    display: block;
+    border-bottom: 1px solid #555;
+}
+
+.gorev-kart-icerik {
+    padding: 1.25rem;
+}
+
+.gorev-kart-icerik h3 {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    color: #6B8E23; /* Başlıkları vurgu rengimizde (askeri yeşil) yapalım */
+    font-size: 1.25rem;
+}
+
+.gorev-kart-icerik p {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: #c7c7c7;
+}
+
+.gorev-kart-icerik .gorev-tarihi {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+}
+
+.gorev-detay-btn {
+    display: inline-block;
+    background-color: #6B8E23; /* Askeri yeşil */
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.gorev-detay-btn:hover {
+    background-color: #556B2F; /* Koyu yeşil */
+    color: #fff;
+}
+
+/* === GÖREV DETAY SAYFASI (YENİ EKLENEN) === */
+
+.gorev-detay-container {
+    padding: 1rem;
+}
+
+.gorev-detay-kapak {
+    width: 100%;
+    max-height: 400px; /* Maksimum yükseklik */
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #555;
+    margin-bottom: 1.5rem;
+}
+
+.gorev-detay-tarih {
+    font-size: 1.1rem;
+    color: #aaa;
+    font-weight: 500;
+}
+
+/* Intel bilgisi (<ul> listesi) için stiller */
+.intel-bilgisi {
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1rem 1rem 1rem 2.5rem; /* Liste için solda boşluk */
+    border-radius: 4px;
+}
+.intel-bilgisi ul li {
+    margin-bottom: 0.5rem;
+    color: #e0e0e0;
+}
+
+/* === Aksiyon Butonları === */
+.gorev-aksiyon-container {
+    display: flex;
+    gap: 1rem; /* Butonlar arası boşluk */
+    margin-top: 1rem;
+}
+.aksiyon-form {
+    display: inline-block;
+}
+.aksiyon-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+}
+.btn-katil {
+    background-color: #6B8E23; /* Askeri Yeşil */
+    color: #fff;
+}
+.btn-katil:hover {
+    background-color: #556B2F;
+}
+.btn-mazeret {
+    background-color: #a94442; /* Mat Kırmızı */
+    color: #fff;
+}
+.btn-mazeret:hover {
+    background-color: #8b3634;
+}
+
+/* === MAZERET MODAL (POP-UP) STİLLERİ (YENİ EKLENEN) === */
+
+.modal-overlay {
+    display: none; /* JavaScript ile açılana kadar GİZLİ */
+    position: fixed; /* Sayfayı kaplar */
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7); /* Yarı şeffaf siyah arkaplan */
+}
+
+.modal-icerik {
+    background-color: #3a3d3b; /* Metalik Gri (Tema Rengi) */
+    color: #e0e0e0;
+    margin: 10% auto; /* Ortalamak için (üstten %10) */
+    padding: 2rem;
+    border: 1px solid #555;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.modal-kapat {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.modal-kapat:hover,
+.modal-kapat:focus {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Modal içindeki form elemanları */
+.modal-icerik label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+.modal-icerik textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: #222522;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.btn-mazeret-gonder {
+    background-color: #a94442;
+    color: white;
+    width: 100%;
+}
+.btn-mazeret-gonder:hover {
+    background-color: #8b3634;
+}
+
+/* === GERİ BİLDİRİM VE DURUM KUTULARI (YENİ EKLENEN) === */
+
+/* Genel Başarı/Hata/Bilgi Mesajları */
+.status-message {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    border: 1px solid;
+    color: #fff;
+}
+.status-message.success {
+    background-color: #2a4e2a; /* Koyu yeşil */
+    border-color: #6B8E23;
+    color: #d4e8c1;
+}
+.status-message.info {
+    background-color: #3b3f4f; /* Koyu mavi/gri */
+    border-color: #5b6da1;
+    color: #c5d0f0;
+}
+.status-message.error {
+    background-color: #a94442; /* Koyu kırmızı */
+    border-color: #c0392b;
+    color: #f2dede;
+}
+.error-message { /* Sadece 'error' class'ı için genel */
+    color: #f2dede; background: #a94442; border: 1px solid #c0392b;
+    padding: 1rem; margin-bottom: 1.5rem; border-radius: 4px;
+}
+
+
+/* Kullanıcının Mevcut Durum Kutusu */
+.mevcut-durum-kutusu {
+    background-color: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.mevcut-durum-kutusu strong {
+    color: #ccc;
+    margin-right: 10px;
+}
+.mevcut-durum-kutusu span {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+span.durum-katiliyor {
+    background-color: #6B8E23;
+    color: #fff;
+}
+span.durum-mazeretli {
+    background-color: #a94442;
+    color: #fff;
+}
+span.durum-belirsiz {
+    background-color: #555;
+    color: #ccc;
+}
+
+/* === EĞİTİM KARTLARI (LİSTE GÖRÜNÜMÜ) (YENİ EKLENEN) === */
+
+.egitim-liste-container {
+    display: flex;
+    flex-direction: column; /* Alt alta sırala */
+    gap: 1rem; /* Kartlar arası boşluk */
+}
+
+.egitim-kart {
+    display: flex; /* İçeriği (metin) ve butonu yan yana koyar */
+    justify-content: space-between; /* Metin sola, buton sağa yaslanır */
+    align-items: center; /* Dikeyde ortalar */
+    background: #2a2c2a;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.egitim-kart:hover {
+    background-color: #3f4240;
+    border-color: #777;
+}
+
+.egitim-kart-icerik {
+    flex-grow: 1; /* Metin alanı mümkün olduğunca genişlesin */
+}
+
+.egitim-kart-icerik h3 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0;
+    border-bottom: none; /* Başlıklardaki genel çizgiyi iptal et */
+    color: #e0e0e0;
+    font-size: 1.2rem;
+}
+
+.egitim-kart-icerik p {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Detay butonu */
+.egitim-detay-btn {
+    display: inline-block;
+    background-color: #6B8E23;
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.3s;
+    flex-shrink: 0; /* Butonun küçülmesini engelle */
+    margin-left: 1.5rem; /* Metinle arasına boşluk koy */
+}
+
+.egitim-detay-btn:hover {
+    background-color: #556B2F;
+}
+
+/* === EĞİTİM DETAY SAYFASI (YENİ EKLENEN) === */
+
+.egitim-detay-container {
+    padding: 1rem;
+}
+
+.egitim-icerik {
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1.5rem 1.5rem 1.5rem 2.5rem; /* Liste için solda boşluk */
+    border-radius: 4px;
+    line-height: 1.7;
+}
+
+.egitim-icerik p {
+    margin-bottom: 1rem;
+}
+
+.egitim-icerik ul {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    padding-left: 20px; /* Ekstra iç boşluk */
+}
+
+.egitim-icerik ul li {
+    margin-bottom: 0.75rem;
+    color: #e0e0e0;
+}
+
+/* === DİLEKÇE FORMU VE GEÇMİŞ TABLOSU (YENİ EKLENEN) === */
+
+.dilekce-form-container {
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+
+.form-grup {
+    margin-bottom: 1.5rem;
+}
+
+.form-grup label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #ccc;
+}
+
+/* Tüm input, select, textarea için ortak stil */
+.form-grup input[type="text"],
+.form-grup select,
+.form-grup textarea {
+    width: 100%;
+    padding: 0.8rem;
+    background: #222522; /* Koyu input alanı */
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-grup input[type="text"]:focus,
+.form-grup select:focus,
+.form-grup textarea:focus {
+    outline: none;
+    border-color: #6B8E23; /* Vurgu rengi */
+    box-shadow: 0 0 5px rgba(107, 142, 35, 0.5);
+}
+
+.dilekce-gonder-btn {
+    display: inline-block;
+    background-color: #6B8E23;
+    color: #ffffff;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.dilekce-gonder-btn:hover {
+    background-color: #556B2F;
+}
+
+
+/* === Geçmiş Dilekçe Tablosu === */
+.dilekce-tablosu {
+    width: 100%;
+    border-collapse: collapse; /* Kenarlıkları birleştir */
+    margin-top: 1rem;
+}
+
+.dilekce-tablosu th,
+.dilekce-tablosu td {
+    padding: 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #555;
+}
+
+.dilekce-tablosu th {
+    background-color: #2a2c2a; /* Tablo başlığı */
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.dilekce-tablosu td {
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.dilekce-tablosu tr:hover td { /* Satırın üstüne gelince */
+    background-color: #3f4240;
+}
+
+/* Durum Etiketleri */
+.durum-etiket {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #fff;
+}
+.durum-gonderildi { background-color: #555; }
+.durum-islemde { background-color: #2e6c9e; } /* Mavi */
+.durum-onaylandi { background-color: #6B8E23; } /* Yeşil */
+.durum-reddedildi { background-color: #a94442; } /* Kırmızı */
+
+/* === ADMİN PANELİ STİLLERİ (YENİ EKLENEN) === */
+
+/* === Admin Dashboard Stat Kutuları === */
+.stat-box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-box {
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-box h3 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0;
+    border-bottom: none;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.stat-box .stat-sayi {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #6B8E23; /* Askeri Yeşil */
+    margin-bottom: 1rem;
+}
+
+.stat-box a {
+    text-decoration: none;
+    color: #aaa;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.stat-box a:hover {
+    color: #fff;
+}
+
+/* Bekleyen dilekçeler için uyarı stili */
+.stat-box.stat-uyari .stat-sayi {
+    color: #a94442; /* Kırmızı */
+}
+.stat-box.stat-uyari {
+    border-color: #a94442;
+}
+
+/* === Admin Genel Tabloları (Personel Listesi) === */
+.admin-tablo-container {
+    overflow-x: auto; /* Küçük ekranlarda tablo taşarsa scroll çıksın */
+}
+
+.admin-tablosu {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.admin-tablosu th,
+.admin-tablosu td {
+    padding: 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #555;
+    vertical-align: middle;
+}
+
+.admin-tablosu th {
+    background-color: #2a2c2a;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.admin-tablosu td {
+    color: #ccc;
+    font-size: 0.95rem;
+}
+
+.admin-tablosu tr:hover td {
+    background-color: #3f4240;
+}
+
+/* Rol Etiketleri */
+.rol-etiket {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #fff;
+}
+.rol-admin { background-color: #a94442; } /* Admin Kırmızı */
+.rol-kullanici { background-color: #555; } /* Kullanıcı Gri */
+
+/* İşlem Butonları */
+.admin-tablosu td.islemler a {
+    display: inline-block;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-right: 5px;
+}
+.btn-duzenle {
+    background-color: #2e6c9e; /* Mavi */
+}
+.btn-duzenle:hover { background-color: #25567b; }
+
+.btn-sil {
+    background-color: #a94442; /* Kırmızı */
+}
+.btn-sil:hover { background-color: #8b3634; }
+
+/* === ADMİN DİLEKÇE OKUMA SAYFASI (YENİ EKLENEN) === */
+
+.dilekce-bilgi-kutusu {
+    display: flex;
+    flex-wrap: wrap; /* Mobilde alt alta geçsin */
+    gap: 1.5rem;
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+.bilgi-sol, .bilgi-sag {
+    flex: 1; /* Eşit yer kaplasınlar */
+    min-width: 250px; /* Minimum genişlik */
+}
+.bilgi-sol h3, .bilgi-sag h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #555;
+    color: #ccc;
+}
+.bilgi-sol p, .bilgi-sag p {
+    margin-bottom: 0.5rem;
+    color: #e0e0e0;
+}
+.bilgi-sol p strong, .bilgi-sag p strong {
+    color: #aaa;
+    margin-right: 8px;
+    display: inline-block;
+    min-width: 80px;
+}
+
+/* Dilekçe içeriğinin olduğu kutu */
+.dilekce-icerik-kutusu {
+    background: #2a2c2a;
+    border: 1px solid #555;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+.dilekce-icerik-kutusu h3 {
+    padding-bottom: 0;
+    border: none;
+    margin-top: 0;
+}
+.dilekce-metni {
+    /* pre tag'i için stil */
+    background: #222522;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap; /* Uzun metinlerin taşmasını engeller, satırları korur */
+    word-wrap: break-word;
+}
+
+/* Karar formu */
+.dilekce-karar-kutusu {
+    background: #3f4240;
+    border: 1px solid #777;
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+.karar-form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.karar-form label {
+    font-weight: 600;
+    color: #ccc;
+}
+.karar-form select {
+    width: auto;
+    padding: 0.8rem;
+    background: #222522;
+    color: #e0e0e0;
+    border: 1px solid #555;
+    border-radius: 4px;
+    font-size: 1rem;
+}
